@@ -1,0 +1,36 @@
+[
+  {
+    "adapter_name": "qf-bench",
+    "adapter_builders": [
+      "PQCat (144071977+PQCat@users.noreply.github.com)"
+    ],
+    "original_benchmark": [
+      {
+        "split": "public-14",
+        "size": 14,
+        "harness": "agent",
+        "supported_agents": [
+          "oracle@0.23.0"
+        ],
+        "adaptable": true,
+        "notes": "The 14 public task directories revised in QF-Bench/QuantitativeFinance-Bench#239, selected from the 86 tasks at commit 18c315b4979a0001a99b97716c765d7bcd5d528e."
+      }
+    ],
+    "harbor_adapter": [
+      {
+        "split": "public-14",
+        "adapted_benchmark_size": 14,
+        "parity_benchmark_size": 0,
+        "parity_sampling_rate": 0.0,
+        "registry_benchmark_size": 0,
+        "added_agents": [
+          "None"
+        ],
+        "parity_matching_agents": [],
+        "parity_unmatching_agents": [],
+        "parity_costs": "$0",
+        "notes": "Proposed parity split contains 3 tasks. Recorded model runs and registered tasks are both zero."
+      }
+    ]
+  }
+]
