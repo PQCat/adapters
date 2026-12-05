@@ -65,8 +65,8 @@ docker build -t finance-bench-sandbox:latest -f "$QF_SOURCE/docker/sandbox.Docke
 
 # Run both commands with the same agent settings and provider endpoint.
 harbor run -p "$QF_SOURCE/tasks" -i american-option-fd-new -i bollinger-backtest-aapl \
-  -i fama-french-factor-model-new -a qwen-code --ak version=0.10.1 -m qwen-flash-2025-07-28 --ve UV_HTTP_TIMEOUT=120
-harbor run -p "$QF_PARITY" -a qwen-code --ak version=0.10.1 -m qwen-flash-2025-07-28 --ve UV_HTTP_TIMEOUT=120
+  -i fama-french-factor-model-new -a qwen-coder --ak version=0.10.1 -m qwen-flash-2025-07-28 --ve UV_HTTP_TIMEOUT=120
+harbor run -p "$QF_PARITY" -a qwen-coder --ak version=0.10.1 -m qwen-flash-2025-07-28 --ve UV_HTTP_TIMEOUT=120
 ```
 
 ## Notes & Caveats
