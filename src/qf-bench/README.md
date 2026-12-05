@@ -47,7 +47,7 @@ uv run --locked qf-bench --split parity --output-dir ../../datasets/qf-bench-par
 
 ## Comparison with Original Benchmark (Parity)
 
-| Proposed task | Coverage |
+| Pilot task | Coverage |
 |---|---|
 | `american-option-fd-new` | American option pricing |
 | `bollinger-backtest-aapl` | Trading strategy backtesting |
@@ -55,22 +55,44 @@ uv run --locked qf-bench --split parity --output-dir ../../datasets/qf-bench-par
 
 | Agent | Model | Metric | Runs per side | Dataset size | Original (mean ± SEM) | Harbor (mean ± SEM) |
 |---|---|---|---|---|---|---|
-| Qwen Code 0.10.1 (proposed) | DeepSeek V4.1 Flash (`deepseek-flash`) | Mean verifier reward | 3 proposed | 3 of 25 | Pending | Pending |
+| Qwen Code 0.10.1 | Claude Haiku 4.5 (`claude-haiku-4-5`) | Mean binary verifier reward (0–1) | 3 | 3 of 25 (12%) | 0.444444 ± 0.111111 | 0.333333 ± 0.000000 |
 
-After the plan and endpoint are confirmed, use one matched attempt on each side per round. Repeat for three rounds. Set `QF_SOURCE` to a checkout of the PR #239 revision and `QF_PARITY` to the generated parity directory.
+The three tasks come from the 14 selected tasks and cover pricing, backtesting and factor modeling. Each round scored Haiku once per task on each side, for 18 scored trials.
+
+| Task set | Round 1 | Round 2 | Round 3 | Trials passed |
+|---|---:|---:|---:|---:|
+| Original (QF-Bench PR #239) | 2/3 | 1/3 | 1/3 | 4/9 |
+| Harbor adapter | 1/3 | 1/3 | 1/3 | 3/9 |
+
+The round-score ranges overlap at 1/3. The paired mean squared error is 0.037037 on the squared 0–1 scale. [Recorded results](parity_experiment.json) · [Adapter PR #81](https://github.com/harbor-index/adapters/pull/81)
+
+To reproduce the three rounds, run the following from `src/qf-bench` after generating the parity split above. Set `QF_SOURCE` to the absolute path of a checkout at `18c315b4979a0001a99b97716c765d7bcd5d528e` and provide the PP API key through the environment.
 
 ```bash
-# Upstream tasks depend on this local base-image tag.
-docker build -t finance-bench-sandbox:latest -f "$QF_SOURCE/docker/sandbox.Dockerfile" "$QF_SOURCE"
+(
+  set -e
+  : "${OPENAI_API_KEY:?Set OPENAI_API_KEY to your PP API key}"
+  export OPENAI_API_KEY
+  export OPENAI_BASE_URL=https://app.ppapi.ai/v1
+  QF_PARITY=../../datasets/qf-bench-parity
+  docker build -t qf-parity-preflight/sandbox:18c315b -t finance-bench-sandbox:latest \
+    -f "$QF_SOURCE/docker/sandbox.Dockerfile" "$QF_SOURCE"
 
-# Use the same gateway model ID and agent settings on both sides.
-QF_MODEL_ID=deepseek-flash
-harbor run -p "$QF_SOURCE/tasks" -i american-option-fd-new -i bollinger-backtest-aapl \
-  -i fama-french-factor-model-new -a qwen-coder --ak version=0.10.1 -m "$QF_MODEL_ID" --ve UV_HTTP_TIMEOUT=120
-harbor run -p "$QF_PARITY" -a qwen-coder --ak version=0.10.1 -m "$QF_MODEL_ID" --ve UV_HTTP_TIMEOUT=120
+  runner=(uvx --from 'harbor==0.23.0' harbor run)
+  settings=(-a qwen-coder --ak version=0.10.1 --ak "base_url=$OPENAI_BASE_URL"
+    -m claude-haiku-4-5 -k 1 -n 2 --force-build --extra-docker-compose "$PWD/evidence/parity-base.yaml"
+    --ve UV_HTTP_TIMEOUT=120)
+  for round in 1 2 3; do
+    "${runner[@]}" "${settings[@]}" --job-name "round-$round-original" -p "$QF_SOURCE/tasks" \
+      -i american-option-fd-new -i bollinger-backtest-aapl -i fama-french-factor-model-new
+    "${runner[@]}" "${settings[@]}" --job-name "round-$round-adapted" -p "$QF_PARITY"
+  done
+)
 ```
 
 ## Notes & Caveats
+
+Both sides used the same PP API model alias. The gateway did not identify a dated model snapshot. Two American-option trials reached the 40-minute limit and earned a scored zero after verification. Two attempts interrupted by the provider were repeated, one on each side. The contributor paid $47.54 for the pilot.
 
 The adapter packages the shared sandbox recipe and its requirements inside each build context. Both source revisions use the same shared sandbox recipe. All tasks keep their original prompts, inputs and reference solutions. Two supplemental tasks use a direct Python entry point for grading. `systematic-trend-cta` runs the upstream strategy check. `clustering-pairs-trading` computes the reference data once, checks all six tables and the report, and renders the eight charts in a temporary directory. Both verifiers run without pytest. [Verifier patches](src/qf_bench/verifier-patches)
 
@@ -87,10 +109,11 @@ Git, Python 3.12+ on Linux or macOS, uv, Docker, and Harbor. Some upstream verif
 ## Citation
 
 ```bibtex
-@software{quantitativefinancebench2026,
-    title   = {QuantitativeFinance-Bench: A State-Aware Interactive Benchmark for Financial Agent Tasks},
-    year    = {2026},
-    url     = {https://github.com/QF-Bench/QuantitativeFinance-Bench},
+@misc{quantitativefinancebench2026,
+    title        = {{QuantitativeFinance-Bench}: Benchmarking {AI} Agents on Real-World Quantitative Finance Tasks},
+    howpublished = {Accepted poster at the Agenthon workshop at {NeurIPS} 2026},
+    year         = {2026},
+    url          = {https://www.agenthon.net/#posters},
 }
 ```
 
