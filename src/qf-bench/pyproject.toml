@@ -1,7 +1,7 @@
 [project]
 name = "harbor-qf-bench-adapter"
 version = "0.1.0"
-description = "Generate a 14-task public QF-Bench subset with standalone Docker build contexts."
+description = "Generate 25 QF-Bench tasks with standalone Docker build contexts."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = []

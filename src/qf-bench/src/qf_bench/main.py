@@ -1,4 +1,4 @@
-"""Generate all public QF-Bench tasks in the selection, or a repeatable subset."""
+"""Generate the 25 selected and supplemental QF-Bench tasks, or a repeatable subset."""
 
 import argparse
 from pathlib import Path
@@ -14,7 +14,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--repo-path", type=Path,
-        help="Use a local Git repository containing the pinned QF-Bench commit (offline)",
+        help="Use a local Git repository containing the pinned commits for the requested tasks (offline)",
     )
     parser.add_argument("--split", choices=("full", "parity"), default="full")
     parser.add_argument("--task-ids", nargs="+", help="Generate specific IDs from the selected split")

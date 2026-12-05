@@ -1,4 +1,4 @@
-"""Package the public QF-Bench selection for the Harbor registry."""
+"""Package the selected and supplemental QF-Bench tasks for the Harbor registry."""
 
 import fcntl
 import io
@@ -15,8 +15,9 @@ from pathlib import Path
 from string import Template
 
 SOURCE_URL = "https://github.com/QF-Bench/QuantitativeFinance-Bench.git"
-SOURCE_COMMIT = "18c315b4979a0001a99b97716c765d7bcd5d528e"
-TASK_IDS = (
+PUBLIC_COMMIT = "18c315b4979a0001a99b97716c765d7bcd5d528e"
+SUPPLEMENTAL_COMMIT = "b19e856d71d6992a2da5a466b3458c364ed4b71b"
+PUBLIC_IDS = (
     "american-option-fd-new",
     "barrier-garch-var",
     "bollinger-backtest-aapl",
@@ -32,6 +33,20 @@ TASK_IDS = (
     "stochvol-implied-surface-new",
     "structured-note-risk",
 )
+SUPPLEMENTAL_IDS = (
+    "barrier-option-mc",
+    "clustering-pairs-trading",
+    "earnings-call-alpha",
+    "garch-volatility-forecast",
+    "heatmap-regime-detection",
+    "news-driven-cta",
+    "options-greeks",
+    "social-sentiment-momentum",
+    "systematic-trend-cta",
+    "term-structure-pca",
+    "var-cvar",
+)
+TASK_IDS = PUBLIC_IDS + SUPPLEMENTAL_IDS
 PARITY_IDS = (
     "american-option-fd-new",
     "bollinger-backtest-aapl",
@@ -52,19 +67,20 @@ def _git(repo: Path, *args: str) -> bytes:
     return result.stdout
 
 
-def _extract_source(repo: Path | None, stage: Path, task_ids: tuple[str, ...]) -> None:
-    if repo is None:
-        repo = stage / "upstream.git"
-        repo.mkdir()
-        _git(repo, "init", "--bare", "--quiet")
-        _git(repo, "fetch", "--depth=1", "--no-tags", SOURCE_URL, SOURCE_COMMIT)
+def _generate_revision(repo: Path, stage: Path, commit: str, task_ids: list[str]) -> None:
     # Archive committed blobs even when the caller's checkout has local changes.
     archive = _git(
-        repo, "archive", "--format=tar", SOURCE_COMMIT, "LICENSE", "docker/sandbox.Dockerfile",
+        repo, "archive", "--format=tar", commit, "LICENSE", "docker/sandbox.Dockerfile",
         REQUIREMENTS, *(f"tasks/{task_id}" for task_id in task_ids),
     )
     with tarfile.open(fileobj=io.BytesIO(archive)) as source:
         source.extractall(stage, filter="data")
+    sandbox = (stage / "docker/sandbox.Dockerfile").read_bytes().decode()
+    copies = re.findall(r"^(?:COPY|ADD) .+$", sandbox, re.MULTILINE | re.IGNORECASE)
+    if copies != [f"COPY {REQUIREMENTS} /tmp/requirements.txt"]:
+        raise ValueError("Unexpected build-context inputs in the upstream sandbox")
+    for task_id in task_ids:
+        _adapt_task(stage, task_id, sandbox)
 
 
 def _render(task: Path, filename: str, **fields: str) -> None:
@@ -101,9 +117,12 @@ def _adapt_task(stage: Path, task_id: str, sandbox: str) -> None:
     shutil.copy2(stage / REQUIREMENTS, requirements)
     shutil.copy2(stage / "LICENSE", task / "LICENSE")
 
-    # These three templates pass through the exact upstream prompt and executable scripts.
+    # Render the upstream prompt and scripts before making any verifier-specific changes.
     for filename in ("instruction.md", "solution/solve.sh", "tests/test.sh"):
         _render(task, filename, upstream=(task / filename).read_bytes().decode())
+    if task_id in {"clustering-pairs-trading", "systematic-trend-cta"}:
+        patch = Path(__file__).parent / "verifier-patches" / f"{task_id}.patch"
+        _git(task, "apply", "--no-index", str(patch.resolve()))
 
 
 def _check_destination(target: Path, generated: Path, overwrite: bool) -> None:
@@ -180,12 +199,17 @@ class QFBenchAdapter:
             return []
         with tempfile.TemporaryDirectory(prefix=".qf-bench-stage-", dir=self.output_dir) as temp:
             stage = Path(temp)
-            _extract_source(self.repo_path, stage, selected)
-            sandbox = (stage / "docker/sandbox.Dockerfile").read_bytes().decode()
-            copies = re.findall(r"^(?:COPY|ADD) .+$", sandbox, re.MULTILINE | re.IGNORECASE)
-            if copies != [f"COPY {REQUIREMENTS} /tmp/requirements.txt"]:
-                raise ValueError("Unexpected build-context inputs in the upstream sandbox")
+            by_commit: dict[str, list[str]] = {}
             for task_id in selected:
-                _adapt_task(stage, task_id, sandbox)
+                commit = PUBLIC_COMMIT if task_id in PUBLIC_IDS else SUPPLEMENTAL_COMMIT
+                by_commit.setdefault(commit, []).append(task_id)
+            repo = self.repo_path
+            if repo is None:
+                repo = stage / "upstream.git"
+                repo.mkdir()
+                _git(repo, "init", "--bare", "--quiet")
+                _git(repo, "fetch", "--depth=1", "--no-tags", SOURCE_URL, *by_commit)
+            for commit, task_ids in by_commit.items():
+                _generate_revision(repo, stage, commit, task_ids)
             _publish(stage / "tasks", self.output_dir, selected, self.overwrite)
         return [self.output_dir / task_id for task_id in selected]

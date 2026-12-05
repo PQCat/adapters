@@ -6,20 +6,20 @@
     ],
     "original_benchmark": [
       {
-        "split": "public-14",
-        "size": 14,
+        "split": "full",
+        "size": 25,
         "harness": "agent",
         "supported_agents": [
           "oracle@0.23.0"
         ],
         "adaptable": true,
-        "notes": "The 14 public task directories revised in QF-Bench/QuantitativeFinance-Bench#239, selected from the 86 tasks at commit 18c315b4979a0001a99b97716c765d7bcd5d528e."
+        "notes": "14 selected public QF-Bench tasks at PR #239 (18c315b4979a0001a99b97716c765d7bcd5d528e) and 11 supplemental tasks at PR #240 (b19e856d71d6992a2da5a466b3458c364ed4b71b)."
       }
     ],
     "harbor_adapter": [
       {
-        "split": "public-14",
-        "adapted_benchmark_size": 14,
+        "split": "full",
+        "adapted_benchmark_size": 25,
         "parity_benchmark_size": 0,
         "parity_sampling_rate": 0.0,
         "registry_benchmark_size": 0,
@@ -29,7 +29,7 @@
         "parity_matching_agents": [],
         "parity_unmatching_agents": [],
         "parity_costs": "$0",
-        "notes": "Proposed parity split contains 3 tasks. Recorded model runs and registered tasks are both zero."
+        "notes": "The proposed parity split contains 3 of the 14 selected tasks. Model parity and registry publication are pending."
       }
     ]
   }
