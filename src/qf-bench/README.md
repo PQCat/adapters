@@ -55,7 +55,7 @@ uv run --locked qf-bench --split parity --output-dir ../../datasets/qf-bench-par
 
 | Agent | Model | Metric | Runs per side | Dataset size | Original (mean ± SEM) | Harbor (mean ± SEM) |
 |---|---|---|---|---|---|---|
-| Qwen Code 0.10.1 (proposed) | qwen-flash-2025-07-28 | Mean verifier reward | 3 proposed | 3 of 25 | Pending | Pending |
+| Qwen Code 0.10.1 (proposed) | DeepSeek V4.1 Flash (`deepseek-flash`) | Mean verifier reward | 3 proposed | 3 of 25 | Pending | Pending |
 
 After the plan and endpoint are confirmed, use one matched attempt on each side per round. Repeat for three rounds. Set `QF_SOURCE` to a checkout of the PR #239 revision and `QF_PARITY` to the generated parity directory.
 
@@ -63,10 +63,11 @@ After the plan and endpoint are confirmed, use one matched attempt on each side 
 # Upstream tasks depend on this local base-image tag.
 docker build -t finance-bench-sandbox:latest -f "$QF_SOURCE/docker/sandbox.Dockerfile" "$QF_SOURCE"
 
-# Run both commands with the same agent settings and provider endpoint.
+# Use the same gateway model ID and agent settings on both sides.
+QF_MODEL_ID=deepseek-flash
 harbor run -p "$QF_SOURCE/tasks" -i american-option-fd-new -i bollinger-backtest-aapl \
-  -i fama-french-factor-model-new -a qwen-coder --ak version=0.10.1 -m qwen-flash-2025-07-28 --ve UV_HTTP_TIMEOUT=120
-harbor run -p "$QF_PARITY" -a qwen-coder --ak version=0.10.1 -m qwen-flash-2025-07-28 --ve UV_HTTP_TIMEOUT=120
+  -i fama-french-factor-model-new -a qwen-coder --ak version=0.10.1 -m "$QF_MODEL_ID" --ve UV_HTTP_TIMEOUT=120
+harbor run -p "$QF_PARITY" -a qwen-coder --ak version=0.10.1 -m "$QF_MODEL_ID" --ve UV_HTTP_TIMEOUT=120
 ```
 
 ## Notes & Caveats
