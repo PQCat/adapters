@@ -14,7 +14,9 @@
     "dataset_pr": [
       "https://github.com/harbor-framework/harbor-datasets/pull/347"
     ],
-    "parity_pr": [],
+    "parity_pr": [
+      "https://huggingface.co/datasets/harborframework/parity-experiments/discussions/346"
+    ],
     "metrics": [
       {
         "benchmark_name": "QF-Bench",
@@ -33,6 +35,6 @@
         ]
       }
     ],
-    "notes": "Three tasks from the 14 selected tasks cover pricing, backtesting and factor modeling (3 of 25, 12%). Both sides used Harbor 0.23.0, local Docker, Qwen Code 0.10.1, identical task instructions and agent settings, and the same self-funded PP API endpoint (https://app.ppapi.ai/v1). The gateway returned the requested claude-haiku-4-5 alias. Its dated snapshot is unknown. Reference solutions passed on both sides before scoring. Each round ran once on both sides before the next round. The round means overlap at 1/3. Paired mean squared error was 0.037037 on the squared 0–1 reward scale. The 18 scored trials include two graded American-option deadlines. Two provider-interrupted attempts were excluded and repeated on the same side and task, one on each side. The adapted side passed 3 of 9 trials and the original passed 4 of 9."
+    "notes": "Three tasks from the 14 selected tasks cover pricing, backtesting and factor modeling (3 of 25, 12%). Both sides used Harbor 0.23.0, local Docker, Qwen Code 0.10.1, identical task instructions and agent settings, and the same self-funded PP API endpoint (https://app.ppapi.ai/v1). The gateway returned the requested claude-haiku-4-5 alias. Its dated snapshot is unknown. Reference solutions passed on both sides before scoring. Each round ran once on both sides before the next round. The round means overlap at 1/3. Paired mean squared error was 0.037037 on the squared 0–1 reward scale. The 18 scored trials include two graded American-option deadlines. Two provider-interrupted attempts were excluded and repeated on the same side and task, one on each side. The adapted side passed 3 of 9 trials and the original passed 4 of 9. The official evidence PR links to a verified, revision-pinned copy because the shared Hugging Face repository exceeds its file limit. https://huggingface.co/datasets/jojocat001/qf-bench-parity-experiments/tree/c820555e33db4fcd08c3796716ebe13cd8f99a37/adapters/qf-bench"
   }
 ]
