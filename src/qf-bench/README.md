@@ -64,7 +64,7 @@ The three tasks come from the 14 selected tasks and cover pricing, backtesting a
 | Original (QF-Bench PR #239) | 2/3 | 1/3 | 1/3 | 4/9 |
 | Harbor adapter | 1/3 | 1/3 | 1/3 | 3/9 |
 
-The round-score ranges overlap at 1/3. The paired mean squared error is 0.037037 on the squared 0–1 scale. [Recorded results](parity_experiment.json) · [Adapter PR #81](https://github.com/harbor-index/adapters/pull/81)
+The round-score ranges overlap at 1/3. The paired mean squared error is 0.037037 on the squared 0–1 scale. [Recorded results](parity_experiment.json) · [Adapter PR #81](https://github.com/harbor-index/adapters/pull/81) · [Dataset PR #347](https://github.com/harbor-framework/harbor-datasets/pull/347)
 
 To reproduce the three rounds, run the following from `src/qf-bench` after generating the parity split above. Set `QF_SOURCE` to the absolute path of a checkout at `18c315b4979a0001a99b97716c765d7bcd5d528e` and provide the PP API key through the environment.
 
