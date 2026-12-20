@@ -1,0 +1,394 @@
+{
+  "harbor_version": "0.23.0",
+  "environment": "docker",
+  "agent": "oracle",
+  "trials": 25,
+  "errors": 0,
+  "retries": 0,
+  "mean_reward": 1.0,
+  "source_commits": {
+    "public_14": "18c315b4979a0001a99b97716c765d7bcd5d528e",
+    "supplemental_11": "b19e856d71d6992a2da5a466b3458c364ed4b71b"
+  },
+  "jobs": {
+    "pr25": "7771481d-7c1f-45a4-9a7f-eec220db3e89",
+    "pr12": "27d1faa3-87d1-4b31-93ea-f9b829075cd4"
+  },
+  "selection": "Use the final direct verifier reruns for 12 tasks and the unchanged pytest results for 13. All runs succeeded. Each sha256 covers the sorted file-to-SHA256 map serialized as compact JSON.",
+  "tasks": {
+    "american-option-fd-new": {
+      "trial_id": "5b6e4136-b430-49d2-9711-738067a69fcc",
+      "reward": 1,
+      "sha256": "3b2639827aafa632be60458639b097582e4c89ceb21c18feb3e1e65b65c5da30",
+      "job": "pr25"
+    },
+    "barrier-garch-var": {
+      "trial_id": "79602543-fff8-4c55-9907-1f6d0032d6a4",
+      "reward": 1,
+      "sha256": "42dd113c627b89c1ff7796bbf7e7f371e145bc6e50139b20b753b0b5cd62b68a",
+      "job": "pr25"
+    },
+    "barrier-option-mc": {
+      "trial_id": "e3c8b3f1-e301-4410-9cdf-dac6682636a4",
+      "job": "pr12",
+      "sha256": "57ebc935f256eccf279ae96d9c106de00716d57db356ac4f59eba575dc559bb4",
+      "reward": 1
+    },
+    "bollinger-backtest-aapl": {
+      "trial_id": "53549312-ede1-4ff2-bf59-26ba54398be7",
+      "reward": 1,
+      "sha256": "26402495c9f8fbd92f655383a10f82b7c20e50bf319740dddd5f9c1acbeb5378",
+      "job": "pr25"
+    },
+    "clustering-pairs-trading": {
+      "trial_id": "f05a2cea-32d9-4c4c-a5f3-f6a24a42e177",
+      "job": "pr12",
+      "sha256": "15276c693ae9d1dc1f8d8a8070e904fabb72fcf23482613c173f9aeb584bde18",
+      "reward": 1
+    },
+    "cta-basel-capital": {
+      "trial_id": "ca1450b0-389d-44a7-8698-77ce7dd7ab69",
+      "reward": 1,
+      "sha256": "ae931452968230ee2fd5ecaf9a0c7c4be893b8ad15a0c9bad96fcdccb3d11358",
+      "job": "pr25"
+    },
+    "earnings-call-alpha": {
+      "trial_id": "fa27bcbf-b34b-44ce-bb57-351d432d7ba7",
+      "job": "pr12",
+      "sha256": "b5c37828912f05a26d3b7b3c480e606029dc04b30023fd78583bd0fea18da1c9",
+      "reward": 1
+    },
+    "fama-french-factor-model-new": {
+      "trial_id": "71b63a1e-e1cd-4cfb-9110-83373c845fe7",
+      "reward": 1,
+      "sha256": "912bf74008860bca77d7f623b0b8ca5f60e55cb130eefcfb8865a788a435bb86",
+      "job": "pr25"
+    },
+    "garch-volatility-forecast": {
+      "trial_id": "b80e74c4-d79f-40ff-bf8f-abad2d6486d6",
+      "job": "pr12",
+      "sha256": "a4445b8b580023b490cf653ef78c91fd2c13efbeef9f8bf1b53173da377f5c73",
+      "reward": 1
+    },
+    "heatmap-regime-detection": {
+      "trial_id": "f3a25241-dce3-4fbd-b381-d06f69e7f00c",
+      "job": "pr12",
+      "sha256": "b20393c296da05884445698856712561998dc4db33db6ffc9b2668f48409ea5c",
+      "reward": 1
+    },
+    "hull-white-swaption": {
+      "trial_id": "8432a375-b64e-4e71-ae13-17f848115840",
+      "reward": 1,
+      "sha256": "96a47b2d5fe2a7e8844373e34dfe2ce062557c1e4ca55b62200881dd3822f764",
+      "job": "pr25"
+    },
+    "kelly-var-sizing": {
+      "trial_id": "3e9cb1f9-e921-44b8-95da-4d70b5d833b8",
+      "reward": 1,
+      "sha256": "6de3ced9bf44e60dc6b2b700cc2fb088006348c8d6f34853a06e59c95c12438c",
+      "job": "pr25"
+    },
+    "mc-greek-surface-1": {
+      "trial_id": "453877df-5370-4438-ac8e-861caa24a60d",
+      "job": "pr12",
+      "sha256": "37d13e7706fb1d1ba43cec00fbcd4d22abf28a4134eb2b7ee049a28f13fdf935",
+      "reward": 1
+    },
+    "momentum-backtest": {
+      "trial_id": "d075fa2f-80e4-4b92-9452-a363172e54cb",
+      "reward": 1,
+      "sha256": "08a12d502f68738f223744c1100c4b1145fbd9eac134559c89fb94a3f86c9611",
+      "job": "pr25"
+    },
+    "news-driven-cta": {
+      "trial_id": "5b710f5e-c5f0-4d95-ae3a-87a3b49c3926",
+      "job": "pr12",
+      "sha256": "3afd42bcfd79dab628446876a32ebe797f5380180de72900801c4719bf7e1a46",
+      "reward": 1
+    },
+    "options-greeks": {
+      "trial_id": "d3f56de8-b222-4abf-b926-e692404edb03",
+      "job": "pr12",
+      "sha256": "7593d2cbf58f7b39c74b3d709a0138a292d1e613da0a1fd1062cc180511f548c",
+      "reward": 1
+    },
+    "regime-cta-vol-target": {
+      "trial_id": "38245a57-7ae1-403a-93c7-142a2ebe5446",
+      "reward": 1,
+      "sha256": "783fb593d39b634aa8af425ea74e3dc593ea894779280694559815dbe97edfba",
+      "job": "pr25"
+    },
+    "regime-riskparity-cvar": {
+      "trial_id": "85fe47b7-db17-4a35-b6c1-a96adebb4056",
+      "reward": 1,
+      "sha256": "cd1870868fbd89b5daf6688dbde80384bd495fe2e42e37c6e3432e23aa6de457",
+      "job": "pr25"
+    },
+    "sentiment-factor-alpha": {
+      "trial_id": "63e4ff2b-09c7-4d37-9c34-02b523b0849e",
+      "reward": 1,
+      "sha256": "99e4befc195aed855a05207cf3fe04166fa9253d9d8ce956db80b2ef274f963d",
+      "job": "pr25"
+    },
+    "social-sentiment-momentum": {
+      "trial_id": "4d49abcf-c7c8-42f7-8765-1b6d095ee1fc",
+      "job": "pr12",
+      "sha256": "2db2739f66bd79aad28dbefdc1cf009dce427118bff2e0dafb96f22b9e31550b",
+      "reward": 1
+    },
+    "stochvol-implied-surface-new": {
+      "trial_id": "395410b6-a558-436c-bb63-1f8624d866df",
+      "reward": 1,
+      "sha256": "be0c0c851964a1907124a7ba14f3abdb014d40947d4a1858c9c8d2d20c14e6d7",
+      "job": "pr25"
+    },
+    "structured-note-risk": {
+      "trial_id": "552f25b0-5d07-46db-9ecd-aa20e1588e53",
+      "reward": 1,
+      "sha256": "9222cebe15f612e0a769af82f279e4a4e5a00fc53dce56d5a683f83c63bbb64e",
+      "job": "pr25"
+    },
+    "systematic-trend-cta": {
+      "trial_id": "26aed90f-3529-41ff-b7b3-69a9b5744e89",
+      "job": "pr12",
+      "sha256": "9b7bf3887fd2d02b2d4314007935686f330295677991270af4ce250ad927c3fa",
+      "reward": 1
+    },
+    "term-structure-pca": {
+      "trial_id": "fe6b8f12-7c15-4eec-87c9-62872a70cf52",
+      "job": "pr12",
+      "sha256": "e88e8c00a67c5a04838d2bac35b50e56dfbab62c4968b45aa4ee089bbee2b16f",
+      "reward": 1
+    },
+    "var-cvar": {
+      "trial_id": "67b13e8b-23f0-4eb3-b622-c98fc1b11208",
+      "job": "pr12",
+      "sha256": "4b162fc8d6b5a51ca12c5b265fe5cb5b2534c73ba5fbfe1adefe4e1ce8b97590",
+      "reward": 1
+    }
+  },
+  "checks": {
+    "american-option-fd-new": [
+      "CONTROL pytest_usage exit=4 reward=absent expected=absent",
+      "CONTROL missing exit=0 reward=0 expected=0",
+      "CONTROL oracle exit=0 reward=1 expected=1"
+    ],
+    "barrier-garch-var": [
+      "CONTROL pytest_usage exit=4 reward=absent expected=absent",
+      "CONTROL missing exit=0 reward=0.0 expected=0",
+      "CONTROL oracle exit=0 reward=1.0 expected=1"
+    ],
+    "barrier-option-mc": [
+      "CONTROL startup_127 exit=127 reward=absent expected=absent",
+      "CONTROL startup_1 exit=1 reward=absent expected=absent",
+      "CONTROL internal_error exit=1 reward=absent expected=absent",
+      "CONTROL missing exit=0 reward=0 expected=0",
+      "CONTROL oracle exit=0 reward=1 expected=1"
+    ],
+    "bollinger-backtest-aapl": [
+      "CONTROL pytest_usage exit=4 reward=absent expected=absent",
+      "CONTROL missing exit=0 reward=0 expected=0",
+      "CONTROL oracle exit=0 reward=1 expected=1",
+      "CONTROL modified_/app/aapl_prices.csv exit=0 reward=0 expected=0"
+    ],
+    "clustering-pairs-trading": [
+      "CONTROL startup_127 exit=127 reward=absent expected=absent",
+      "CONTROL startup_1 exit=1 reward=absent expected=absent",
+      "CONTROL internal_error exit=1 reward=absent expected=absent",
+      "CONTROL internal_value_ValueError exit=1 reward=absent expected=absent",
+      "CONTROL internal_value_KeyError exit=1 reward=absent expected=absent",
+      "CONTROL internal_value_TypeError exit=1 reward=absent expected=absent",
+      "CONTROL missing exit=0 reward=0 expected=0",
+      "CONTROL oracle exit=0 reward=1 expected=1",
+      "CONTROL truncated_chart exit=0 reward=0 expected=0",
+      "CONTROL bad_report exit=0 reward=0 expected=0"
+    ],
+    "cta-basel-capital": [
+      "CONTROL pytest_usage exit=4 reward=absent expected=absent",
+      "CONTROL missing exit=0 reward=0.0 expected=0",
+      "CONTROL oracle exit=0 reward=1.0 expected=1"
+    ],
+    "earnings-call-alpha": [
+      "CONTROL startup_127 exit=127 reward=absent expected=absent",
+      "CONTROL startup_1 exit=1 reward=absent expected=absent",
+      "CONTROL internal_error exit=1 reward=absent expected=absent",
+      "CONTROL missing exit=0 reward=0 expected=0",
+      "CONTROL oracle exit=0 reward=1 expected=1"
+    ],
+    "fama-french-factor-model-new": [
+      "CONTROL pytest_usage exit=4 reward=absent expected=absent",
+      "CONTROL missing exit=0 reward=0 expected=0",
+      "CONTROL oracle exit=0 reward=1 expected=1",
+      "CONTROL modified_/app/stock_prices.csv exit=0 reward=0 expected=0",
+      "CONTROL modified_/app/ff3_factors_daily.csv exit=0 reward=0 expected=0"
+    ],
+    "garch-volatility-forecast": [
+      "CONTROL startup_127 exit=127 reward=absent expected=absent",
+      "CONTROL startup_1 exit=1 reward=absent expected=absent",
+      "CONTROL internal_error exit=1 reward=absent expected=absent",
+      "CONTROL missing exit=0 reward=0 expected=0",
+      "CONTROL oracle exit=0 reward=1 expected=1"
+    ],
+    "heatmap-regime-detection": [
+      "CONTROL startup_127 exit=127 reward=absent expected=absent",
+      "CONTROL startup_1 exit=1 reward=absent expected=absent",
+      "CONTROL internal_error exit=1 reward=absent expected=absent",
+      "CONTROL missing exit=0 reward=0 expected=0",
+      "CONTROL oracle exit=0 reward=1 expected=1"
+    ],
+    "hull-white-swaption": [
+      "CONTROL pytest_usage exit=4 reward=absent expected=absent",
+      "CONTROL missing exit=0 reward=0 expected=0",
+      "CONTROL oracle exit=0 reward=1 expected=1",
+      "CONTROL modified_/app/market_data.json exit=0 reward=0 expected=0"
+    ],
+    "kelly-var-sizing": [
+      "CONTROL pytest_usage exit=4 reward=absent expected=absent",
+      "CONTROL missing exit=0 reward=0.0 expected=0",
+      "CONTROL oracle exit=0 reward=1.0 expected=1"
+    ],
+    "mc-greek-surface-1": [
+      "CONTROL startup_127 exit=127 reward=absent expected=absent",
+      "CONTROL startup_1 exit=1 reward=absent expected=absent",
+      "CONTROL internal_error exit=1 reward=absent expected=absent",
+      "CONTROL missing exit=0 reward=0 expected=0",
+      "CONTROL oracle exit=0 reward=1 expected=1"
+    ],
+    "momentum-backtest": [
+      "CONTROL pytest_usage exit=4 reward=absent expected=absent",
+      "CONTROL missing exit=0 reward=0 expected=0",
+      "CONTROL oracle exit=0 reward=1 expected=1",
+      "CONTROL modified_/app/spy_prices.csv exit=0 reward=0 expected=0"
+    ],
+    "news-driven-cta": [
+      "CONTROL startup_127 exit=127 reward=absent expected=absent",
+      "CONTROL startup_1 exit=1 reward=absent expected=absent",
+      "CONTROL internal_error exit=1 reward=absent expected=absent",
+      "CONTROL missing exit=0 reward=0 expected=0",
+      "CONTROL oracle exit=0 reward=1 expected=1"
+    ],
+    "options-greeks": [
+      "CONTROL startup_127 exit=127 reward=absent expected=absent",
+      "CONTROL startup_1 exit=1 reward=absent expected=absent",
+      "CONTROL internal_error exit=1 reward=absent expected=absent",
+      "CONTROL missing exit=0 reward=0 expected=0",
+      "CONTROL oracle exit=0 reward=1 expected=1"
+    ],
+    "regime-cta-vol-target": [
+      "CONTROL pytest_usage exit=4 reward=absent expected=absent",
+      "CONTROL missing exit=0 reward=0.0 expected=0",
+      "CONTROL oracle exit=0 reward=1.0 expected=1"
+    ],
+    "regime-riskparity-cvar": [
+      "CONTROL pytest_usage exit=4 reward=absent expected=absent",
+      "CONTROL missing exit=0 reward=0.0 expected=0",
+      "CONTROL oracle exit=0 reward=1.0 expected=1"
+    ],
+    "sentiment-factor-alpha": [
+      "CONTROL pytest_usage exit=4 reward=absent expected=absent",
+      "CONTROL missing exit=0 reward=0.0 expected=0",
+      "CONTROL oracle exit=0 reward=1.0 expected=1"
+    ],
+    "social-sentiment-momentum": [
+      "CONTROL startup_127 exit=127 reward=absent expected=absent",
+      "CONTROL startup_1 exit=1 reward=absent expected=absent",
+      "CONTROL internal_error exit=1 reward=absent expected=absent",
+      "CONTROL missing exit=0 reward=0 expected=0",
+      "CONTROL oracle exit=0 reward=1 expected=1"
+    ],
+    "stochvol-implied-surface-new": [
+      "CONTROL pytest_usage exit=4 reward=absent expected=absent",
+      "CONTROL missing exit=0 reward=0 expected=0",
+      "CONTROL oracle exit=0 reward=1 expected=1"
+    ],
+    "structured-note-risk": [
+      "CONTROL pytest_usage exit=4 reward=absent expected=absent",
+      "CONTROL missing exit=0 reward=0.0 expected=0",
+      "CONTROL oracle exit=0 reward=1.0 expected=1"
+    ],
+    "systematic-trend-cta": [
+      "CONTROL startup_127 exit=127 reward=absent expected=absent",
+      "CONTROL startup_1 exit=1 reward=absent expected=absent",
+      "CONTROL internal_error exit=1 reward=absent expected=absent",
+      "CONTROL internal_value_ValueError exit=1 reward=absent expected=absent",
+      "CONTROL internal_value_KeyError exit=1 reward=absent expected=absent",
+      "CONTROL internal_value_TypeError exit=1 reward=absent expected=absent",
+      "CONTROL missing exit=0 reward=0 expected=0",
+      "CONTROL oracle exit=0 reward=1 expected=1",
+      "CONTROL modified_prices.csv exit=0 reward=0 expected=0",
+      "CONTROL modified_params.json exit=0 reward=0 expected=0",
+      "CONTROL nonfinite exit=0 reward=0 expected=0",
+      "CONTROL missing_fields exit=0 reward=0 expected=0",
+      "CONTROL malformed_table exit=0 reward=0 expected=0"
+    ],
+    "term-structure-pca": [
+      "CONTROL startup_127 exit=127 reward=absent expected=absent",
+      "CONTROL startup_1 exit=1 reward=absent expected=absent",
+      "CONTROL internal_error exit=1 reward=absent expected=absent",
+      "CONTROL missing exit=0 reward=0 expected=0",
+      "CONTROL oracle exit=0 reward=1 expected=1"
+    ],
+    "var-cvar": [
+      "CONTROL startup_127 exit=127 reward=absent expected=absent",
+      "CONTROL startup_1 exit=1 reward=absent expected=absent",
+      "CONTROL internal_error exit=1 reward=absent expected=absent",
+      "CONTROL missing exit=0 reward=0 expected=0",
+      "CONTROL oracle exit=0 reward=1 expected=1"
+    ]
+  },
+  "paired_grading_controls": {
+    "scope": "Original pytest modules with preinstalled dependencies versus revised verifiers in the same task image, using reference and empty submissions. No model inference.",
+    "tasks": [
+      {
+        "task": "american-option-fd-new",
+        "ok": true,
+        "results": [
+          "original blank 0",
+          "original oracle 1",
+          "adapted blank 0",
+          "adapted oracle 1"
+        ]
+      },
+      {
+        "task": "bollinger-backtest-aapl",
+        "ok": true,
+        "results": [
+          "original blank 0",
+          "original oracle 1",
+          "adapted blank 0",
+          "adapted oracle 1"
+        ]
+      },
+      {
+        "task": "fama-french-factor-model-new",
+        "ok": true,
+        "results": [
+          "original blank 0",
+          "original oracle 1",
+          "adapted blank 0",
+          "adapted oracle 1"
+        ]
+      },
+      {
+        "task": "systematic-trend-cta",
+        "ok": true,
+        "results": [
+          "original blank 0",
+          "original oracle 1",
+          "adapted blank 0",
+          "adapted oracle 1"
+        ]
+      },
+      {
+        "task": "clustering-pairs-trading",
+        "ok": true,
+        "results": [
+          "original blank 0",
+          "original oracle 1",
+          "adapted blank 0",
+          "adapted oracle 1"
+        ]
+      }
+    ]
+  }
+}

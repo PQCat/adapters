@@ -1,1 +1,3 @@
-"""Harbor adapter for selected public QuantitativeFinance-Bench tasks."""
+"""Harbor adapter for selected and supplemental QuantitativeFinance-Bench tasks."""
+
+__all__ = []
