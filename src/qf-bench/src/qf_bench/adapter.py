@@ -154,7 +154,14 @@ def _adapt_task(stage: Path, task_id: str, sandbox: str) -> None:
 
     # Render the upstream prompt and scripts before making any verifier-specific changes.
     for filename in ("instruction.md", "solution/solve.sh"):
-        _render(task, filename, upstream=(task / filename).read_bytes().decode())
+        upstream = (task / filename).read_bytes().decode()
+        if task_id == "hull-white-swaption" and filename == "instruction.md":
+            # The pinned example is relative to /app, but both the oracle and verifier use /output.
+            upstream = upstream.replace(
+                'OUTPUT_DIR = os.environ.get("OUTPUT_DIR", "./output")',
+                'OUTPUT_DIR = os.environ.get("OUTPUT_DIR", "/output")',
+            )
+        _render(task, filename, upstream=upstream)
     if task_id in {"clustering-pairs-trading", "systematic-trend-cta"}:
         patch = Path(__file__).parent / "verifier-patches" / f"{task_id}.patch"
         _git(task, "apply", "--no-index", str(patch.resolve()))

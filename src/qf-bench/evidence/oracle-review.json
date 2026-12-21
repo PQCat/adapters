@@ -12,9 +12,10 @@
   },
   "jobs": {
     "pr25": "7771481d-7c1f-45a4-9a7f-eec220db3e89",
-    "pr12": "27d1faa3-87d1-4b31-93ea-f9b829075cd4"
+    "pr12": "27d1faa3-87d1-4b31-93ea-f9b829075cd4",
+    "hull_output": "dda408f1-479a-4f9b-802e-7fddd3b1fb73"
   },
-  "selection": "Use the final direct verifier reruns for 12 tasks and the unchanged pytest results for 13. All runs succeeded. Each sha256 covers the sorted file-to-SHA256 map serialized as compact JSON.",
+  "selection": "Use the rerun after the Hull–White output example correction, the final direct verifier runs for 12 tasks and the original pytest runs for the other 12. All runs succeeded. Each sha256 covers the sorted file-to-SHA256 map serialized as compact JSON.",
   "tasks": {
     "american-option-fd-new": {
       "trial_id": "5b6e4136-b430-49d2-9711-738067a69fcc",
@@ -77,10 +78,10 @@
       "reward": 1
     },
     "hull-white-swaption": {
-      "trial_id": "8432a375-b64e-4e71-ae13-17f848115840",
+      "trial_id": "a1059333-a898-484f-9ee9-9b709d34d5fd",
       "reward": 1,
-      "sha256": "96a47b2d5fe2a7e8844373e34dfe2ce062557c1e4ca55b62200881dd3822f764",
-      "job": "pr25"
+      "sha256": "9d49ffe479df90e43b8bb5a57c3f8c110ba073803500b02f9e4e1aba81009391",
+      "job": "hull_output"
     },
     "kelly-var-sizing": {
       "trial_id": "3e9cb1f9-e921-44b8-95da-4d70b5d833b8",
